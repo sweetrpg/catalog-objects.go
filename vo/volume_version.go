@@ -23,9 +23,12 @@ type VolumeVersionVO struct {
 	StagedCoverAssetId   *string  `json:"stagedCoverAssetId,omitempty" jsonapi:"attr,staged_cover_asset_id,omitempty"`
 	StagedSampleAssetIds []string `json:"stagedSampleAssetIds,omitempty" jsonapi:"attr,staged_sample_asset_ids,omitempty"`
 	// Staged file digests, see the model. They're for catalog-api's review check, so not serialized.
-	StagedCoverDigest   *string     `json:"-" jsonapi:"-"`
-	StagedSampleDigests []string    `json:"-" jsonapi:"-"`
-	Systems             []*SystemVO `json:"systems" jsonapi:"relation,system"`
+	StagedCoverDigest   *string  `json:"-" jsonapi:"-"`
+	StagedSampleDigests []string `json:"-" jsonapi:"-"`
+	// PendingCredits are the credits the version proposes. BaseCredits and the accept record are
+	// for catalog-api's review and are not serialized.
+	PendingCredits []CreditVO  `json:"pendingCredits,omitempty" jsonapi:"attr,pending_credits,omitempty"`
+	Systems        []*SystemVO `json:"systems" jsonapi:"relation,system"`
 	// SystemTitles: denormalized system display names keyed by system ID - see VolumeVO.
 	SystemTitles map[string]string      `json:"systemTitles,omitempty" jsonapi:"attr,systemTitles,omitempty"`
 	Publishers   []*PublisherVO         `json:"publishers" jsonapi:"relation,publisher"`
@@ -41,5 +44,6 @@ type VolumeVersionVO struct {
 	ReviewedBy       *string      `json:"reviewedBy,omitempty" jsonapi:"attr,reviewed_by,omitempty"`
 	ReviewedAt       *time.Time   `json:"reviewedAt,omitempty" jsonapi:"attr,reviewed_at,omitempty"`
 	ReviewNote       *string      `json:"reviewNote,omitempty" jsonapi:"attr,review_note,omitempty"`
+	SubmissionID     string       `json:"submissionId,omitempty" jsonapi:"attr,submission_id,omitempty"`
 	ResultingVersion *int         `json:"resultingVersion,omitempty" jsonapi:"attr,resulting_version,omitempty"`
 }
