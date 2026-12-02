@@ -20,4 +20,7 @@ type VersionLifecycle struct {
 	SubmissionID     string        `bson:"submission_id,omitempty" json:"submission_id,omitempty" jsonapi:"attr,submission_id,omitempty"`
 	AcceptRecord     *AcceptRecord `bson:"accept_record,omitempty" json:"accept_record,omitempty"`
 	ResultingVersion *int          `bson:"resulting_version,omitempty" json:"resulting_version" jsonapi:"attr,resulting_version,omitempty"`
+	// Claim marks a version a review has taken; absent when no review is in progress. Internal:
+	// it has no JSON:API attribute and never reaches the wire.
+	Claim *ReviewClaim `bson:"claim,omitempty" json:"-"`
 }
