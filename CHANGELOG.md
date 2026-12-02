@@ -1,4 +1,11 @@
 
+## 0.9.0 - 2026-12-02
+
+### Added
+- Add ReviewClaim to version lifecycle
+
+
+
 ## 0.8.0 - 2026-12-02
 
 ### Added

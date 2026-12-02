@@ -1,5 +1,7 @@
 package models
 
+import "time"
+
 // Accept decisions a reviewer records for a linked entry when accepting a submission.
 const (
 	AcceptDecisionPublish      = "publish"
@@ -27,4 +29,13 @@ type AcceptRecord struct {
 type Credit struct {
 	PersonID string `bson:"person_id" json:"person_id"`
 	Role     string `bson:"role" json:"role"`
+}
+
+// ReviewClaim is the exclusive hold a review takes on a submitted version. While it is set the
+// version stays submitted but can't be retracted, pulled back, or reviewed by another request.
+// Releasing or resuming a claim must present Token, so a stale holder can't undo a newer claim.
+type ReviewClaim struct {
+	By    string    `bson:"by" json:"by"`
+	Token string    `bson:"token" json:"token"`
+	At    time.Time `bson:"at" json:"at"`
 }
