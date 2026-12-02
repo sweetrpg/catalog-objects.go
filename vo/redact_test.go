@@ -6,7 +6,7 @@ func ptr(s string) *string { return &s }
 
 func TestRedactZeroesIdentityFields(t *testing.T) {
 	deleted := ptr("u3")
-	v :=&VolumeVO{CreatedBy: "u1", UpdatedBy: "u2", DeletedBy: deleted, Title: "keep"}
+	v := &VolumeVO{CreatedBy: "u1", UpdatedBy: "u2", DeletedBy: deleted, Title: "keep"}
 	p := &PublisherVO{CreatedBy: "u1", UpdatedBy: "u2", DeletedBy: deleted}
 	s := &StudioVO{CreatedBy: "u1", UpdatedBy: "u2", DeletedBy: deleted}
 	pe := &PersonVO{CreatedBy: "u1", UpdatedBy: "u2", DeletedBy: deleted}
