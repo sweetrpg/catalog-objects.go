@@ -1,4 +1,12 @@
 
+## 0.8.0 - 2026-12-02
+
+### Added
+- Add returned state, submission ID, accept record, and pending and base credits to versions
+- Add Redact to clear identity fields
+
+
+
 ## 0.7.0 - 2026-11-27
 
 ### Added

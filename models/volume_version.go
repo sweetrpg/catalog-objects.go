@@ -29,7 +29,12 @@ type VolumeVersion struct {
 	// submit. StagedSampleDigests is in StagedSampleAssetIds order.
 	StagedCoverDigest   *string  `bson:"staged_cover_digest,omitempty" json:"staged_cover_digest,omitempty" jsonapi:"attr,staged_cover_digest,omitempty"`
 	StagedSampleDigests []string `bson:"staged_sample_digests,omitempty" json:"staged_sample_digests,omitempty" jsonapi:"attr,staged_sample_digests,omitempty"`
-	SystemIds           []string `bson:"system_ids" json:"system_ids" jsonapi:"relation,system"`
+	// PendingCredits are the credits this version proposes; they become contributions at accept.
+	// BaseCredits are the credits the submission started from, so a removal can be told apart
+	// from a credit added later.
+	PendingCredits []Credit `bson:"pending_credits,omitempty" json:"pending_credits,omitempty" jsonapi:"attr,pending_credits,omitempty"`
+	BaseCredits    []Credit `bson:"base_credits,omitempty" json:"base_credits,omitempty"`
+	SystemIds      []string `bson:"system_ids" json:"system_ids" jsonapi:"relation,system"`
 	// SystemTitles is a denormalized snapshot of each referenced system's display name, keyed by
 	// system ID, captured at write time so volume reads render the system name without a
 	// game-systems-api call. Parallel to SystemIds; a nil/absent map is valid (renders the ID).
@@ -40,12 +45,15 @@ type VolumeVersion struct {
 	Properties   []modelcore.Property `json:"properties" jsonapi:"attr,properties"`
 	Tags         []modelcore.Tag      `json:"tags" jsonapi:"attr,tags"`
 
-	State            VersionState `bson:"state" json:"state" jsonapi:"attr,state"`
-	BaseVersion      *int         `bson:"base_version,omitempty" json:"base_version" jsonapi:"attr,base_version,omitempty"`
-	SubmittedBy      string       `bson:"submitted_by" json:"submitted_by" jsonapi:"attr,submitted_by"`
-	SubmittedAt      time.Time    `bson:"submitted_at" json:"submitted_at" jsonapi:"attr,submitted_at"`
-	ReviewedBy       *string      `bson:"reviewed_by,omitempty" json:"reviewed_by" jsonapi:"attr,reviewed_by,omitempty"`
-	ReviewedAt       *time.Time   `bson:"reviewed_at,omitempty" json:"reviewed_at" jsonapi:"attr,reviewed_at,omitempty"`
-	ReviewNote       *string      `bson:"review_note,omitempty" json:"review_note" jsonapi:"attr,review_note,omitempty"`
-	ResultingVersion *int         `bson:"resulting_version,omitempty" json:"resulting_version" jsonapi:"attr,resulting_version,omitempty"`
+	State       VersionState `bson:"state" json:"state" jsonapi:"attr,state"`
+	BaseVersion *int         `bson:"base_version,omitempty" json:"base_version" jsonapi:"attr,base_version,omitempty"`
+	SubmittedBy string       `bson:"submitted_by" json:"submitted_by" jsonapi:"attr,submitted_by"`
+	SubmittedAt time.Time    `bson:"submitted_at" json:"submitted_at" jsonapi:"attr,submitted_at"`
+	ReviewedBy  *string      `bson:"reviewed_by,omitempty" json:"reviewed_by" jsonapi:"attr,reviewed_by,omitempty"`
+	ReviewedAt  *time.Time   `bson:"reviewed_at,omitempty" json:"reviewed_at" jsonapi:"attr,reviewed_at,omitempty"`
+	ReviewNote  *string      `bson:"review_note,omitempty" json:"review_note" jsonapi:"attr,review_note,omitempty"`
+	// SubmissionID identifies a submission across resubmissions; slots count distinct open IDs.
+	SubmissionID     string        `bson:"submission_id,omitempty" json:"submission_id,omitempty" jsonapi:"attr,submission_id,omitempty"`
+	AcceptRecord     *AcceptRecord `bson:"accept_record,omitempty" json:"accept_record,omitempty"`
+	ResultingVersion *int          `bson:"resulting_version,omitempty" json:"resulting_version" jsonapi:"attr,resulting_version,omitempty"`
 }
