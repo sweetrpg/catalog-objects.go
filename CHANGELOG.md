@@ -1,4 +1,11 @@
 
+## 0.10.0 - 2026-12-22
+
+### Added
+- Add submitted_by_name to version lifecycles
+
+
+
 ## 0.9.0 - 2026-12-02
 
 ### Added
