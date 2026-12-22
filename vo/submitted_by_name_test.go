@@ -11,16 +11,25 @@ func TestSubmittedByNameSerializesOnlyWhenSet(t *testing.T) {
 		"lifecycle": VersionLifecycleVO{SubmittedBy: "u-1"},
 		"volume":    VolumeVersionVO{SubmittedBy: "u-1"},
 	} {
-		raw, _ := json.Marshal(value)
+		raw, err := json.Marshal(value)
+		if err != nil {
+			t.Fatal(err)
+		}
 		if strings.Contains(string(raw), "submittedByName") {
 			t.Errorf("%s: submittedByName present without a name: %s", name, raw)
 		}
 	}
-	raw, _ := json.Marshal(VersionLifecycleVO{SubmittedBy: "u-1", SubmittedByName: "Ada"})
+	raw, err := json.Marshal(VersionLifecycleVO{SubmittedBy: "u-1", SubmittedByName: "Ada"})
+	if err != nil {
+		t.Fatal(err)
+	}
 	if !strings.Contains(string(raw), `"submittedByName":"Ada"`) {
 		t.Errorf("lifecycle json = %s, want submittedByName Ada", raw)
 	}
-	raw, _ = json.Marshal(VolumeVersionVO{SubmittedBy: "u-1", SubmittedByName: "Ada"})
+	raw, err = json.Marshal(VolumeVersionVO{SubmittedBy: "u-1", SubmittedByName: "Ada"})
+	if err != nil {
+		t.Fatal(err)
+	}
 	if !strings.Contains(string(raw), `"submittedByName":"Ada"`) {
 		t.Errorf("volume json = %s, want submittedByName Ada", raw)
 	}
